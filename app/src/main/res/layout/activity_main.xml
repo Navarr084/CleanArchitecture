@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pantalla principal del huerto.
+    Ids que usa MainActivity (binding.xxx):
+      Textos:  tvTitulo, tvNombre, tvDia, tvSalud, tvSed, tvAltura, tvLitros
+      Barras:  pbSalud, pbSed, pbAltura
+      Avisos:  tvPlantaSeca, tvCosecha   (empiezan ocultos)
+      Botones: btnRegar, btnTomarSol, btnPasarDia
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- ===== Cabecera ===== -->
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🌱 Mi huerto"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvNombre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Planta: Rosa"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/tvDia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Día 1"
+            android:textSize="16sp" />
+
+        <!-- ===== Salud ===== -->
+        <TextView
+            android:id="@+id/tvSalud"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="❤️ Salud: 100"
+            android:textSize="16sp" />
+
+        <ProgressBar
+            android:id="@+id/pbSalud"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginBottom="12dp"
+            android:max="100"
+            android:progress="100" />
+
+        <!-- ===== Sed ===== -->
+        <TextView
+            android:id="@+id/tvSed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="💧 Sed: 40"
+            android:textSize="16sp" />
+
+        <ProgressBar
+            android:id="@+id/pbSed"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginBottom="12dp"
+            android:max="100"
+            android:progress="40" />
+
+        <!-- ===== Altura (la meta son 20 cm) ===== -->
+        <TextView
+            android:id="@+id/tvAltura"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📏 Altura: 5 / 20 cm"
+            android:textSize="16sp" />
+
+        <ProgressBar
+            android:id="@+id/pbAltura"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginBottom="12dp"
+            android:max="20"
+            android:progress="5" />
+
+        <!-- ===== Depósito ===== -->
+        <TextView
+            android:id="@+id/tvLitros"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="🪣 Agua en el depósito: 4 L"
+            android:textSize="16sp" />
+
+        <!-- ===== Avisos de fin de partida (ocultos al empezar) ===== -->
+        <TextView
+            android:id="@+id/tvPlantaSeca"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="🥀 PLANTA SECA"
+            android:textColor="#C62828"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvCosecha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="🍅 ¡COSECHA! Lo has conseguido"
+            android:textColor="#2E7D32"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- ===== Acciones ===== -->
+        <Button
+            android:id="@+id/btnRegar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="💧 Regar" />
+
+        <Button
+            android:id="@+id/btnTomarSol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:text="☀️ Tomar el sol" />
+
+        <Button
+            android:id="@+id/btnPasarDia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:text="🌙 Pasar el día" />
+
+    </LinearLayout>
+</ScrollView>
