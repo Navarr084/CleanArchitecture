@@ -8,7 +8,8 @@ data class HuertoUiState(
     val litros: Int,
     val dia: Int,
     val plantaSeca: Boolean,
-    val listaParaCosechar: Boolean
+    val listaParaCosechar: Boolean,
+    val puedeRegar: Boolean
 )
 
 

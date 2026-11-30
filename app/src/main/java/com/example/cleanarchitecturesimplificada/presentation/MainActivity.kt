@@ -2,6 +2,7 @@ package com.example.cleanarchitecturesimplificada.presentation
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.example.cleanarchitecturesimplificada.databinding.ActivityMainBinding
@@ -29,7 +30,14 @@ class MainActivity : AppCompatActivity() {
     private fun setupListeners() {
 
         binding.btnRegar.setOnClickListener {
-            viewModel.onRegar()
+            val estado = viewModel.uiState.value
+            if (estado != null && !estado.puedeRegar) {
+                val mensaje = if (estado.litros == 0) "🪣 No queda agua en el depósito"
+                else "💧 ${estado.nombre} no necesita agua ahora"
+                Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
+            } else {
+                viewModel.onRegar()
+            }
         }
 
         binding.btnPasarDia.setOnClickListener {
@@ -50,12 +58,15 @@ class MainActivity : AppCompatActivity() {
 
             binding.tvSalud.text =
                 "Salud: ${state.salud}"
+            binding.pbSalud.progress = state.salud
 
             binding.tvSed.text =
                 "Sed: ${state.sed}"
+            binding.pbSed.progress = state.sed
 
             binding.tvAltura.text =
                 "Altura: ${state.altura}"
+            binding.pbAltura.progress = state.altura
 
             binding.tvLitros.text =
                 "Litros: ${state.litros}"

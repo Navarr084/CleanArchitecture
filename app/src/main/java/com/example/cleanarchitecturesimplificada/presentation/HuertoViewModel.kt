@@ -38,7 +38,8 @@ class HuertoViewModel(
             litros = estadoHuerto.deposito.litros,
             dia = estadoHuerto.dia,
             plantaSeca = estadoHuerto.planta.plantaSeca,
-            listaParaCosechar = estadoHuerto.planta.listaParaCosechar
+            listaParaCosechar = estadoHuerto.planta.listaParaCosechar,
+            puedeRegar = !estadoHuerto.planta.plantaSeca && estadoHuerto.deposito.litros > 0 && estadoHuerto.planta.sed > 0
         )
     }
 
